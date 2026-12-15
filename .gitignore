@@ -1,0 +1,14 @@
+# Real config (passwords) GitHub par nahi jani chahiye
+app/config/config.php
+
+# User uploads
+public/uploads/products/*
+!public/uploads/products/.gitkeep
+
+# Saved emails (development)
+storage/emails/*
+!storage/emails/.gitkeep
+
+# OS files
+.DS_Store
+Thumbs.db

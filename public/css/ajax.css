@@ -1,0 +1,98 @@
+/* Header search wrapper + live suggestions */
+.search-wrap { position: relative; flex: 1; max-width: 560px; }
+.search-wrap .header-search { flex: none; width: 100%; max-width: none; }
+
+.search-suggest {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  z-index: 80;
+  background: #fff;
+  border: 1px solid #eadfe9;
+  border-radius: 14px;
+  box-shadow: 0 16px 36px rgba(73, 52, 71, .16);
+  overflow: hidden;
+}
+
+.search-suggest[hidden] { display: none; }
+
+.store-header .suggest-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  padding: 10px 14px;
+  color: #3a2f39;
+  text-decoration: none;
+  border-bottom: 1px solid #f6eef5;
+}
+
+.store-header .suggest-item:hover { background: #faf5fa; }
+
+.suggest-item img,
+.suggest-noimg {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #f0e6ef;
+}
+
+.suggest-info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.suggest-info strong { font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.suggest-info small { color: #987594; font-size: 12px; }
+.suggest-price { font-weight: 700; color: #704c68; font-size: 14px; white-space: nowrap; }
+.suggest-empty { padding: 14px; color: #777; font-size: 14px; }
+
+.store-header .suggest-all {
+  display: block;
+  margin: 0;
+  padding: 11px 14px;
+  text-align: center;
+  background: #f6eef5;
+  color: #704c68;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.badge-count[hidden] { display: none; }
+
+/* Toast */
+#toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  z-index: 100;
+  transform: translate(-50%, 20px);
+  padding: 12px 22px;
+  border-radius: 30px;
+  background: #3f2c3d;
+  color: #fff;
+  font-size: 14px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .25);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s ease, transform .25s ease;
+}
+
+#toast.show { opacity: 1; transform: translate(-50%, 0); }
+#toast.error { background: #b3382f; }
+
+/* Dashboard chart */
+.chart-box {
+  margin-bottom: 30px;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid #e8dce7;
+  border-radius: 14px;
+}
+
+.chart-box h2 { margin-bottom: 14px; font-size: 20px; }
+.top-title { margin: 30px 0 12px; font-size: 20px; }
+
+@media (max-width: 900px) {
+  .search-wrap { order: 4; flex: 1 1 100%; max-width: none; }
+}
